@@ -1,0 +1,77 @@
+---
+title: "Import and Export Movies with grab.sh"
+sidebarTitle: "Import & Export"
+description: "Use GoAniFire's grab.sh script to bulk-download movies and characters from a remote GoAnimate wrapper instance into your local _SAVED folder."
+---
+
+GoAniFire makes it straightforward to move projects between instances. Whether you want to pull movies from a remote wrapper onto your local setup, or simply copy XML files between machines, you have several tools available to get your projects where you need them.
+
+## Bulk importing movies with grab.sh
+
+The `grab.sh` script lets you download a range of movies from any remote GoAnimate wrapper instance directly into your local `_SAVED/` folder. It fetches both the XML movie file and the PNG thumbnail for each movie ID you specify, and it automatically removes any incomplete pairs where a thumbnail was not found.
+
+### Usage
+
+```bash
+bash grab.sh <start> <end> [offset]
+```
+
+| Argument | Required | Description |
+|---|---|---|
+| `start` | Yes | The starting movie ID number on the remote instance |
+| `end` | Yes | The ending movie ID number on the remote instance |
+| `offset` | No | The starting number to use for output file naming (defaults to `start`) |
+
+### Example
+
+```bash
+bash grab.sh 1 50
+```
+
+This downloads movies with IDs 1 through 50 from the remote wrapper and saves them into your `_SAVED/` folder as `movie-0000001.xml` through `movie-0000050.xml`, with matching thumbnails.
+
+### Script contents
+
+```bash
+#!/bin/bash
+start=$1;end=$2;
+offset=${3:-$start};
+for (( i = 0; i <= end - start; i++ ))
+do
+  num=$(echo 000000$((i + offset)) | tail -c 8)
+  curl "http://goanimate-wrapper.eu-4.evennode.com/movies/m-$((i + start))" -o "_SAVED/movie-$num.xml" -s;
+  curl "http://goanimate-wrapper.eu-4.evennode.com/movie_thumbs/m-$((i + start))" -o "_SAVED/thumb-$num.png" -s;
+  if [ ! -s "_SAVED/thumb-$num.png" ]; then rm "_SAVED/movie-$num.xml"; rm "_SAVED/thumb-$num.png"; fi
+  echo $((i + offset));
+done
+```
+
+The script loops through every ID in your specified range, downloads the movie XML and thumbnail via `curl`, then checks whether the thumbnail file has any content. If the thumbnail is empty (meaning that movie ID did not exist on the remote), both files are deleted to keep your `_SAVED/` folder clean.
+
+## Bulk importing characters with grab_char.sh
+
+The `grab_char.sh` script works the same way as `grab.sh`, but targets character data instead of movies. Run it with a start and end ID range to pull characters from a remote wrapper instance into your local `_SAVED/` folder, where GoAniFire will detect them automatically.
+
+```bash
+bash grab_char.sh <start> <end> [offset]
+```
+
+Use this script when you want to migrate a character library from another wrapper instance to your own GoAniFire setup.
+
+## Manual import
+
+If you already have movie or character XML files on hand — for example, files you copied from another machine or downloaded separately — you can import them by placing them directly in `_SAVED/`:
+
+1. Copy the `.xml` file into your `_SAVED/` folder.
+2. If you have a matching thumbnail, copy the `.png` file with the same ID alongside it.
+3. Restart or refresh GoAniFire in your browser.
+
+GoAniFire reads the `_SAVED/` folder at load time, so any valid XML files you place there become available in the movie browser immediately.
+
+<Note>
+  Movies without a matching thumbnail are cleaned up automatically by `grab.sh` — if a remote movie ID returns an empty thumbnail, the script removes both the XML and PNG files so you are not left with orphaned entries in your project list.
+</Note>
+
+<Warning>
+  The remote URL hardcoded in `grab.sh` points to a specific third-party wrapper instance (`goanimate-wrapper.eu-4.evennode.com`). That instance may not always be available. To download from your own remote GoAniFire server instead, open `grab.sh` in a text editor and replace the URL with your own instance's address before running the script.
+</Warning>

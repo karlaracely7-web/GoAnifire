@@ -1,0 +1,98 @@
+---
+title: "Build a Custom Character in GoAniFire"
+sidebarTitle: "Create Characters"
+description: "Step-by-step guide to creating a custom animated character in GoAniFire's Character Creator, from choosing a body type to setting colors and accessories."
+---
+
+The Character Creator walks you through every visual layer of your animated character — from the broad strokes of body shape and theme all the way down to individual hex color values for skin, hair, and clothing. Follow the steps below to build a character from the ground up and save it for use in your videos.
+
+## Building your character
+
+<Steps>
+  <Step title="Open the Character Creator">
+    With GoAniFire running locally, navigate to `http://localhost` in your browser (or whichever port you configured). From the main video maker screen, click the character icon or select **Add Character** to launch the Character Creator interface.
+  </Step>
+
+  <Step title="Select a theme">
+    Choose the animation theme that best matches the style of your video. Each theme determines which body shapes, outfits, facial components, and accessories are available throughout the rest of the customization process. For example, pick **Business** for office-style characters, **Anime** for large-eyed cartoon proportions, or **Stick** for classic stick figures. You cannot change the theme after you start customizing, so choose carefully before moving on.
+  </Step>
+
+  <Step title="Choose a body type">
+    Select the body type for your character. Available body types vary by theme but commonly include options such as standard, heavy, and kid. The body type you choose affects the proportions of clothing components in later steps.
+
+    <Note>
+      If you choose the **Heavy** or **Kid** body type, some outfit components require a manual XML edit after saving to display correctly. See [Advanced Customization](/characters/advanced-customization) for the full walkthrough.
+    </Note>
+  </Step>
+
+  <Step title="Customize the face">
+    Sculpt your character's face by selecting options for each facial component. Work through:
+
+    - **Face shape** — the overall head silhouette
+    - **Eyes** — style and shape
+    - **Eyebrows** — thickness and arch
+    - **Nose** — size and style
+    - **Mouth** — expression and lip style
+    - **Ears** — visible ear style (where applicable for the theme)
+
+    Most themes offer several variants for each component. Click through the options until you find the combination that fits the character you have in mind.
+  </Step>
+
+  <Step title="Add a hair style">
+    Choose a hairstyle from the options available in your selected theme. Hair styles range from short and professional cuts to wild and stylized looks depending on the theme. You will set the hair color separately in the color step.
+  </Step>
+
+  <Step title="Add accessories">
+    Layer optional accessories onto your character:
+
+    - **Glasses** — choose from a variety of frame styles, or leave blank for no glasses
+    - **Face decorations** — add facial markings, scars, blush, or other decorative overlays available in your theme
+
+    Leave any accessory slot empty if you do not want that feature on your character.
+  </Step>
+
+  <Step title="Choose an outfit">
+    Dress your character by selecting components for each clothing slot:
+
+    - **Upper body** — shirt, jacket, or top
+    - **Lower body** — pants, skirt, or shorts
+    - **Hands** — gloves or hand style
+    - **Feet** — shoes, boots, or bare feet
+    - **Behind body** — capes, wings, backpacks, or other accessories that sit behind the character
+
+    All outfit options come from your chosen theme's library, so the available styles will match the overall aesthetic you picked in Step 2.
+  </Step>
+
+  <Step title="Set colors">
+    Assign hex color values to each color slot to personalize your character's look. See the [Changing colors](#changing-colors) section below for a full explanation of the color format and which slots are available.
+  </Step>
+
+  <Step title="Save your character">
+    When you are satisfied with your character's appearance, click **Save**. GoAniFire writes the character to the `_SAVED/` folder as a numbered XML file (for example, `_SAVED/1.xml`). Your character is now available in the character list whenever you add actors to a scene.
+  </Step>
+</Steps>
+
+## Changing colors
+
+Every color in your character — skin tone, eye color, lip color, hair, and clothing — is defined by a hex color value in the format `0xRRGGBB`. For example, `0xE2C294` represents a warm medium skin tone, `0x000000` is pure black, and `0xFFFFFF` is pure white.
+
+When you click a color slot in the Character Creator, enter the hex code for the color you want. The six-digit hex code comes after the `0x` prefix. Below are the color slots you can set:
+
+| Slot | What it controls |
+|---|---|
+| `ccSkinColor` | Base skin tone |
+| `ccEyeLib` | Eye iris/library color |
+| `ccMouthLip` | Lip color |
+| `ccBackMajor` | Primary color for behind-body accessories |
+| `ccHairMajor` | Main hair color |
+| `ccEyebrow` | Eyebrow color |
+| `ccLowerMainA` | Primary lower-body clothing color |
+| `ccUpperMain` | Primary upper-body clothing color |
+
+<Tip>
+  Use Google's built-in color picker to find hex codes for any color you have in mind. Go to [google.com/search?q=hex+color](https://www.google.com/search?q=hex+color) and use the visual picker — then copy the six-digit hex code and add the `0x` prefix before entering it in the Character Creator.
+</Tip>
+
+<Note>
+  Saved characters appear as numbered XML files inside the `_SAVED/` folder in your GoAniFire installation directory. You can reload any saved character in a future session by selecting it from the character list. Back up the `_SAVED/` folder regularly to avoid losing your characters.
+</Note>

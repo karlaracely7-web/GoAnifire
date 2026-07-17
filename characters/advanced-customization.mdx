@@ -1,0 +1,122 @@
+---
+title: "Advanced Character Customization via XML Editing"
+sidebarTitle: "Advanced Customization"
+description: "Manually edit a saved character's XML file to change body types, outfit component IDs, and colors beyond what the Character Creator UI allows."
+---
+
+The Character Creator UI covers the vast majority of customization needs, but some changes — particularly outfit component adjustments for the **Heavy** and **Kid** body types — require you to edit the character's XML file directly. Opening that file in a text editor gives you full access to every attribute GoAniFire uses to render your character, including component IDs, color values, and scale settings. This page explains exactly what to change and how to do it safely.
+
+<Warning>
+  Always make a backup copy of your character's XML file before editing it. Copy the file to a safe location (for example, rename it from `1.xml` to `1.xml.bak`) so you can restore the original if something goes wrong.
+</Warning>
+
+## Changing outfit components for Heavy and Kid body types
+
+When you build a character with the **Heavy** or **Kid** body type in the Character Creator and save it, the outfit component IDs written to the XML may not match the correct components for that body type. To fix this, you need to manually update the `component_id` values inside the `<library>` tags.
+
+<Steps>
+  <Step title="Create and save the character">
+    Build your character normally in the Character Creator — choose your theme, select the Heavy or Kid body type, customize the face and outfit, set your colors, and click **Save**. GoAniFire writes the character file to `_SAVED/`.
+  </Step>
+
+  <Step title="Navigate to _SAVED/ and find your character file">
+    Open your GoAniFire installation folder and go into the `_SAVED/` directory. Locate the numbered XML file that corresponds to your character (for example, `1.xml` for the first character slot, `2.xml` for the second, and so on).
+  </Step>
+
+  <Step title="Open the XML file in a text editor">
+    Open the file in any plain-text editor. For the best experience — with syntax highlighting and easy navigation between tags — use a dedicated XML editor or a code editor such as Visual Studio Code, Notepad++, or Sublime Text. Avoid using word processors like Microsoft Word, as they may corrupt the file.
+  </Step>
+
+  <Step title="Locate the library tags">
+    Scroll through the file until you find the `<library>` tags. There are five of them, one for each outfit component slot:
+
+    ```xml
+    <library theme_id="business" component_id="3001" type="GoHands"/>
+    <library theme_id="business" component_id="1001" type="GoBehindBody"/>
+    <library theme_id="business" component_id="3019" type="GoUpper"/>
+    <library theme_id="business" component_id="3046" type="GoLower"/>
+    <library theme_id="business" component_id="3002" type="GoFeet"/>
+    ```
+
+    Each `type` attribute tells you which clothing slot the tag controls:
+
+    | Type | Controls |
+    |---|---|
+    | `GoHands` | Hands / gloves |
+    | `GoBehindBody` | Behind-body accessories (capes, wings, etc.) |
+    | `GoUpper` | Upper-body clothing |
+    | `GoLower` | Lower-body clothing |
+    | `GoFeet` | Feet / shoes |
+  </Step>
+
+  <Step title="Update the component_id values">
+    For the **Heavy** body type (character body 3), the `component_id` prefix should be `3`. If you see IDs beginning with `1` (such as `1001`, `1019`, `1046`), change the leading `1` to `3` — for example, `1001` becomes `3001`, `1019` becomes `3019`, and `1002` becomes `3002`.
+
+    Work through each of the five `<library>` tags and update their `component_id` values accordingly. If an ID already starts with `3`, leave it as-is.
+
+    If you want to explore other outfit variants, increment or decrement the `component_id` by `1` (keeping the same prefix) to cycle through the available options for that slot.
+  </Step>
+
+  <Step title="Save the file and reload in GoAniFire">
+    Save the XML file in your text editor, then go back to the GoAniFire video maker and reload or reopen your character. The updated outfit components will now appear on your character. If the result is not what you expected, adjust the component IDs further and reload again until you find the right combination.
+  </Step>
+</Steps>
+
+## Understanding the XML structure
+
+Every saved character is a single XML file that fully describes the character's appearance. Here is a complete annotated example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<cc_char headdy="0" headdx="0" hyscale="1.4" hxscale="1.4" yscale="0.7" xscale="0.7">
+
+  <!-- Color slots — hex values in 0xRRGGBB format -->
+  <color r="ccSkinColor">0xE2C294</color>
+  <color r="ccEyeLib">0xBD8764</color>
+  <color r="ccMouthLip">0xA63636</color>
+  <color r="ccBackMajor">0x996600</color>
+  <color r="ccHairMajor">0x000000</color>
+  <color r="ccEyebrow">0x000000</color>
+  <color r="ccLowerMainA">0x080c52</color>
+  <color r="ccUpperMain">0x46946f</color>
+
+  <!-- Facial and body components -->
+  <component yscale="1" xscale="1" rotation="0" offset="0" y="0" x="0"
+    theme_id="business" component_id="heavy" type="bodyshape"/>
+
+  <!-- Outfit library components -->
+  <library theme_id="business" component_id="3001" type="GoHands"/>
+  <library theme_id="business" component_id="1001" type="GoBehindBody"/>
+  <library theme_id="business" component_id="3019" type="GoUpper"/>
+  <library theme_id="business" component_id="3046" type="GoLower"/>
+  <library theme_id="business" component_id="3002" type="GoFeet"/>
+
+</cc_char>
+```
+
+The root `<cc_char>` element holds scale and offset attributes for the character's overall proportions. Inside it, `<color>` tags define the character's color palette, `<component>` tags define facial and body shape selections, and `<library>` tags define the outfit pieces loaded from each theme's component library.
+
+## Editing colors
+
+Each `<color>` tag in the XML controls one aspect of your character's appearance. The value inside the tag is a hex color code in `0xRRGGBB` format — replace the six digits after `0x` to change that color.
+
+| Attribute (`r=`) | What it controls |
+|---|---|
+| `ccSkinColor` | Base skin tone |
+| `ccEyeLib` | Eye iris / library color |
+| `ccMouthLip` | Lip color |
+| `ccBackMajor` | Primary color for behind-body accessories |
+| `ccHairMajor` | Main hair color |
+| `ccEyebrow` | Eyebrow color |
+| `ccLowerMainA` | Primary lower-body clothing color |
+| `ccUpperMain` | Primary upper-body clothing color |
+
+For example, to change the skin color to a light peachy tone, find the `ccSkinColor` line and update the value:
+
+```xml
+<color r="ccSkinColor">0xF5CBA7</color>
+```
+
+<Tip>
+  Use Google's color picker to find any hex code you need. Go to [google.com/search?q=hex+color](https://www.google.com/search?q=hex+color), pick your color visually, then copy the six-digit hex code and add the `0x` prefix before pasting it into the XML.
+</Tip>

@@ -1,0 +1,41 @@
+---
+title: "GoAniFire Video Maker: Creating Animated Movies"
+sidebarTitle: "Overview"
+description: "The GoAniFire Video Maker lets you create animated movies using GoAnimate's Legacy Video Maker engine, with themes, characters, scenes, and dialogue."
+---
+
+The Video Maker is the heart of GoAniFire. It brings back GoAnimate's Legacy Video Maker (LVM) — the beloved animation tool that was retired on December 19, 2019 — and runs it locally on your own machine. With it, you can build fully animated movies complete with themed characters, custom scenes, actions, and voiced dialogue, all from your browser.
+
+## Key features
+
+<CardGroup cols={2}>
+  <Card title="30+ Themes" icon="palette">
+    Choose from over 30 visual styles — from Business and Anime to Space, Chibi, Ninja, Whiteboard, and more — each with its own characters, backgrounds, and props.
+  </Card>
+  <Card title="Characters" icon="user">
+    Add and customize characters in your scene. Pick from premade characters or build your own using the tools available in each theme.
+  </Card>
+  <Card title="Dialogue & TTS" icon="microphone">
+    Give your characters a voice using built-in text-to-speech support. Type dialogue, choose a voice, and let your characters speak.
+  </Card>
+  <Card title="Save & Export" icon="floppy-disk">
+    Save your movie at any time. GoAniFire stores your project locally so you can return to it, make edits, and continue building whenever you like.
+  </Card>
+</CardGroup>
+
+## How movies are stored
+
+Every movie you create in GoAniFire is saved directly to your machine. When you save a project, GoAniFire writes two files to the `_SAVED/` folder inside your GoAniFire installation:
+
+- **`movie-XXXXXXX.xml`** — the full movie data, including scenes, characters, actions, and dialogue, encoded as XML.
+- **`thumb-XXXXXXX.png`** — a thumbnail image generated from your movie for easy identification in the movie list.
+
+The unique ID (`XXXXXXX`) ties the movie file and its thumbnail together. Because everything is plain XML, your projects remain portable and easy to back up — just copy the `_SAVED/` folder.
+
+## Getting to the Video Maker
+
+To launch the Video Maker, open your browser and navigate to your GoAniFire instance. From the home screen, click the button to start a new movie or load an existing one. The full Video Maker interface loads in the browser, just as it did on the original GoAnimate platform.
+
+<Note>
+  GoAniFire runs locally on your machine. Access it by opening your browser and going to `http://localhost` (or whichever port you configured during setup). You do not need an internet connection to create movies.
+</Note>

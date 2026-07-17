@@ -1,20 +1,63 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "GoAniFire: Revive GoAnimate's Legacy Video Maker"
+sidebarTitle: "Home"
+description: "GoAniFire is a self-hosted Node.js wrapper that brings back GoAnimate's Legacy Video Maker. Create animated videos with characters, themes, and text-to-speech."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+GoAniFire revives GoAnimate's Legacy Video Maker (LVM), which was retired on December 19, 2019. Run it locally on your own machine to create animated videos using the full suite of GoAnimate themes, a customizable character creator, text-to-speech dialogue, and saved project management — all accessible from your browser at `localhost`.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Node.js and get GoAniFire running on your machine in minutes.
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Launch the video maker and create your first animated movie.
+  </Card>
+  <Card title="Video Maker" icon="film" href="/video-maker/overview">
+    Explore scenes, actions, themes, and text-to-speech in the video editor.
+  </Card>
+  <Card title="Character Creator" icon="user" href="/characters/overview">
+    Build and customize characters with outfits, accessories, and colors.
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What you can do with GoAniFire
+
+GoAniFire gives you access to the full GoAnimate Legacy Video Maker experience on your own computer. Here's what's included:
+
+<CardGroup cols={2}>
+  <Card title="30+ Animation Themes" icon="palette" href="/video-maker/themes">
+    Business, Anime, Space, Whiteboard, Chibi, Ninja, and many more character styles.
+  </Card>
+  <Card title="Premade Characters" icon="users" href="/characters/premade-characters">
+    Drop in ready-made characters for each theme to populate scenes quickly.
+  </Card>
+  <Card title="Text-to-Speech" icon="microphone" href="/video-maker/text-to-speech">
+    Add spoken dialogue to characters using built-in TTS voices.
+  </Card>
+  <Card title="Saved Projects" icon="folder" href="/projects/saved-movies">
+    All your movies and characters are saved locally and can be reloaded anytime.
+  </Card>
+</CardGroup>
+
+## Get started in three steps
+
+<Steps>
+  <Step title="Install Node.js">
+    Download and install [Node.js](https://nodejs.org/en/) on your computer. GoAniFire requires Node.js to run the local server.
+  </Step>
+  <Step title="Install dependencies and start">
+    Open a terminal, navigate to your GoAniFire folder, and run:
+    ```bash
+    npm install
+    npm start
+    ```
+  </Step>
+  <Step title="Open in your browser">
+    Navigate to `localhost` in your web browser. The Legacy Video Maker will load and you can start creating immediately.
+  </Step>
+</Steps>
+
+<Note>
+  Not all features from the original GoAnimate API are fully supported. See the [Troubleshooting](/configuration/troubleshooting) page for known limitations and workarounds.
+</Note>

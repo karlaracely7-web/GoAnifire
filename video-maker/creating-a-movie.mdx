@@ -1,0 +1,53 @@
+---
+title: "Creating an Animated Movie in GoAniFire"
+sidebarTitle: "Create a Movie"
+description: "Learn how to create a new animated movie in GoAniFire, add scenes and characters, record dialogue, and save your project."
+---
+
+Creating a movie in GoAniFire follows a straightforward workflow: open the Video Maker, choose a theme, build your scenes with characters and actions, add dialogue, and save. The entire process happens in your browser, and your project is stored locally at every step so you never lose your work.
+
+## Create your first movie
+
+<Steps>
+  <Step title="Navigate to the Video Maker">
+    Open your browser and go to `http://localhost` (or your configured port). The GoAniFire home screen loads with options to create a new movie or open an existing one.
+  </Step>
+  <Step title="Start a new movie">
+    Click **Create a Video** (or the equivalent new-movie button on your home screen). GoAniFire initializes a blank project and takes you into the Video Maker editor.
+  </Step>
+  <Step title="Select a theme">
+    Choose the visual style for your movie. Themes control the look of your characters, backgrounds, props, and available animations. GoAniFire includes over 30 themes to pick from.
+
+    See [Themes](/video-maker/themes) for a full list and descriptions of every available style.
+  </Step>
+  <Step title="Add characters to your scene">
+    Use the character panel to place characters on your scene. You can select from premade characters included with your chosen theme, or customize a character's appearance before adding them.
+  </Step>
+  <Step title="Add actions and animations">
+    Select a character on the timeline and assign actions — walking, talking, gesturing, reacting, and more. Each theme provides a set of animations suited to its visual style. Arrange actions across the timeline to build your scene's flow.
+  </Step>
+  <Step title="Add dialogue using text-to-speech">
+    Give your characters a voice by assigning spoken dialogue. Select a character, add a speech action, type the dialogue text, and choose a voice.
+
+    See [Text-to-Speech](/video-maker/text-to-speech) for full instructions on adding and previewing character dialogue.
+  </Step>
+  <Step title="Save your movie">
+    Click **Save** at any point during editing. GoAniFire writes your project to the `_SAVED/` folder as an XML file (`movie-XXXXXXX.xml`) paired with a thumbnail (`thumb-XXXXXXX.png`). You can return to your saved movie at any time from the home screen.
+  </Step>
+</Steps>
+
+## Working with existing movies
+
+You do not need to start from scratch every session. GoAniFire keeps all your saved projects available from the home screen.
+
+- **Load a saved movie** — From the home screen, browse your saved movies. Each project displays its thumbnail so you can identify it at a glance. Click a movie to open it in the editor and continue where you left off.
+- **Manage multiple projects** — Each movie is stored as its own XML file in `_SAVED/`, so you can maintain as many separate projects as you like without them interfering with each other.
+- **Back up your work** — Because movies are plain files on disk, you can copy, move, or archive the contents of `_SAVED/` at any time to back up your projects.
+
+<Note>
+  All movie data is stored locally in XML files inside the `_SAVED/` folder of your GoAniFire installation. No data is sent to any external server. To transfer a project to another machine, copy the corresponding `movie-XXXXXXX.xml` and `thumb-XXXXXXX.png` files into that machine's `_SAVED/` folder.
+</Note>
+
+<Warning>
+  GoAniFire revives the Legacy Video Maker as faithfully as possible, but not every original GoAnimate feature is fully functional. Some advanced actions, effects, or export options from the original platform may behave differently or be unavailable in the self-hosted version.
+</Warning>

@@ -1,0 +1,72 @@
+---
+title: "Configure GoAniFire with config.json and env.json"
+sidebarTitle: "Configuration"
+description: "GoAniFire uses config.json and env.json files to control server behavior and environment settings. Learn which options you can customize."
+---
+
+GoAniFire gives you direct control over how its server runs through two plain text configuration files. You can adjust settings like the server port and data directory paths without touching any application code — just open the relevant file, make your change, and restart the server.
+
+## Configuration files overview
+
+Both configuration files live in the **root folder** of your GoAniFire installation (the same folder that contains `package.json` and `server.js`). You can open either file in any plain text editor such as Notepad, VS Code, or nano.
+
+| File | Purpose |
+|---|---|
+| `config.json` | Main application configuration — controls server behavior such as the port the app listens on. |
+| `env.json` | Environment-specific settings — holds values that may differ between machines or deployment environments. |
+
+<Note>
+  Most users never need to edit these files. They come pre-configured with sensible defaults so GoAniFire works straight after running `npm start`. Only open them if you are resolving a port conflict or customizing directory paths.
+</Note>
+
+<Warning>
+  Do not delete `config.json` or `env.json`. GoAniFire requires both files to start correctly. If either file is missing or contains invalid JSON, the server will fail to launch. Keep a backup copy before making any edits.
+</Warning>
+
+## What you can configure
+
+### Server port
+
+By default, GoAniFire serves the video maker at `http://localhost` on port **80**, which means you access it simply by typing `localhost` into your browser. If another program on your machine is already using port 80, you can change this value in `config.json`.
+
+### Data directory paths
+
+GoAniFire uses three special folders to store your creative assets. These folders sit inside your GoAniFire root directory:
+
+| Folder | Contents |
+|---|---|
+| `_SAVED/` | Your saved movie project files (XML format with matching PNG thumbnails). |
+| `_THEMES/` | Theme definition files (XML) that control which visual styles are available in the video maker. |
+| `_PREMADE/` | Premade character files used by specific themes. |
+
+If you relocate any of these folders, update the corresponding path in `config.json` so GoAniFire can still find them.
+
+### Environment values
+
+`env.json` holds settings that are specific to your local environment — for example, API endpoints or service URLs that the wrapper relies on. In most cases the defaults work correctly and you will not need to change this file.
+
+## Changing the server port
+
+If you see an error like `EADDRINUSE` when running `npm start`, port 80 is already occupied by another application (common culprits on Windows are IIS or Skype; on macOS and Linux, Apache or another web server). To resolve this, update the `port` value in `config.json`.
+
+Here is what a typical `config.json` looks like:
+
+```json
+{
+  "port": 80
+}
+```
+
+Change `80` to any unused port number — for example `8080` or `3000` — then save the file:
+
+```json
+{
+  "port": 8080
+}
+```
+
+After saving, restart the server and open your browser to the new address — for example, `http://localhost:8080`.
+
+<Tip>
+  Any change you make to `config.json` or `env.json` only takes effect after you restart the server. Stop the current process with <kbd>Ctrl</kbd> + <kbd>C</kbd> in your terminal, then run `npm start` again.
+</Tip>

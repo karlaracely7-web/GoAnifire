@@ -1,0 +1,35 @@
+# Source: https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=6mo&sort_by=last_updated
+
+[Superyoshi94](https://github.com/Superyoshi94) / **[GoAniFire](https://github.com/Superyoshi94/GoAniFire)** Public
+
+- [Notifications](https://github.com/login?return_to=%2FSuperyoshi94%2FGoAniFire) You must be signed in to change notification settings
+- [Fork 11](https://github.com/login?return_to=%2FSuperyoshi94%2FGoAniFire)
+- [Star 1](https://github.com/login?return_to=%2FSuperyoshi94%2FGoAniFire)
+
+# Insights: Superyoshi94/GoAniFire
+
+[Switch to tree view](https://github.com/Superyoshi94/GoAniFire/network/members)
+
+# Forks
+
+Period: 6 months
+
+[1 month](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=1mo&sort_by=last_updated) [6 months](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=6mo&sort_by=last_updated) [1 year](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=1y&sort_by=last_updated) [2 years](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=2y&sort_by=last_updated) [5 years](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=5y&sort_by=last_updated)
+
+Nothing to show
+
+Repository type: Active
+
+[Active Repositories with push activity](https://github.com/Superyoshi94/GoAniFire/forks?include=&page=1&period=6mo&sort_by=last_updated) [Inactive Repositories with no push activity](https://github.com/Superyoshi94/GoAniFire/forks?include=active%2Cinactive&page=1&period=6mo&sort_by=last_updated) [Network Forks of other forks](https://github.com/Superyoshi94/GoAniFire/forks?include=active%2Cnetwork&page=1&period=6mo&sort_by=last_updated) [Archived Archived repositories](https://github.com/Superyoshi94/GoAniFire/forks?include=active%2Carchived&page=1&period=6mo&sort_by=last_updated) [Starred Repositories with at least 1 star](https://github.com/Superyoshi94/GoAniFire/forks?include=active%2Cstarred&page=1&period=6mo&sort_by=last_updated)
+
+Nothing to show
+
+Sort: Recently updated
+
+[Most starred](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=6mo&sort_by=stargazer_counts) [Recently updated](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=6mo&sort_by=last_updated) [Open issues](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=6mo&sort_by=open_issue_counts) [Open pull requests](https://github.com/Superyoshi94/GoAniFire/forks?include=active&page=1&period=6mo&sort_by=open_pull_request_counts)
+
+Nothing to show
+
+## No forked repositories found
+
+Try changing your filters, or search for [active forked repositories](https://github.com/Superyoshi94/GoAniFire/forks).

@@ -1,0 +1,44 @@
+---
+title: "Adding Text-to-Speech Dialogue in GoAniFire"
+sidebarTitle: "Text-to-Speech"
+description: "Use GoAniFire's built-in text-to-speech support to add spoken dialogue to your animated characters. Type text and assign voices to characters."
+---
+
+Text-to-speech (TTS) brings your characters to life by giving them an actual voice. Instead of silent pantomime, your characters can speak their lines out loud — synced to their animations in the scene. You type the words, pick a voice, and GoAniFire handles the rest, generating audio that plays back as part of your movie.
+
+## How TTS works in GoAniFire
+
+GoAniFire's TTS system integrates with the original GoAnimate text-to-speech engine. When you add dialogue to a character, you provide the text you want spoken and select a voice from the available options. GoAniFire sends that text to the TTS engine, which generates an audio clip. That clip is then attached to the character's speech action on the timeline and plays at the right moment during movie playback.
+
+The `tts/` folder inside your GoAniFire installation contains the server-side components that handle TTS requests — routing your dialogue text, retrieving the generated audio, and making it available to the Video Maker editor.
+
+## Adding dialogue to a character
+
+<Steps>
+  <Step title="Select a character in the scene">
+    Open your movie in the Video Maker editor and click the character you want to give dialogue to. Make sure the character is placed on the timeline at the moment where you want the speech to begin.
+  </Step>
+  <Step title="Add a speech action">
+    With your character selected, open the actions panel and choose a **Talk** or speech-type action. This creates a dialogue slot on the character's timeline track and opens the dialogue editor.
+  </Step>
+  <Step title="Type the dialogue text">
+    In the dialogue editor, type the exact words you want your character to say. Keep in mind that punctuation and spacing affect how the TTS engine reads the text — use commas and periods to control pacing and natural pauses.
+  </Step>
+  <Step title="Select a voice">
+    Choose a voice from the dropdown list of available TTS voices. Different voices vary in gender, accent, tone, and speed. Preview a few options to find the one that best fits your character.
+  </Step>
+  <Step title="Preview and adjust timing">
+    Use the preview controls to listen to the generated dialogue audio. If the pacing feels off, adjust the text (add punctuation, break sentences up, or rephrase) and regenerate. You can also drag the speech action on the timeline to shift when the dialogue plays relative to other actions in the scene.
+  </Step>
+  <Step title="Save your movie">
+    Once you are satisfied with the dialogue, click **Save** to write your changes to `_SAVED/`. The generated audio is embedded in your project so it plays back correctly the next time you open or preview the movie.
+  </Step>
+</Steps>
+
+<Note>
+  TTS availability depends on GoAniFire's integration with the original GoAnimate TTS engine. The `tts/` folder in your installation manages this connection. If the TTS engine is not reachable or has not been configured correctly, dialogue generation will not work — but the rest of the Video Maker will continue to function normally.
+</Note>
+
+<Warning>
+  Some TTS features — including certain voice options or languages available in the original GoAnimate platform — may not work fully in all self-hosted environments. If a voice fails to generate audio or produces unexpected output, try a different voice or check that your GoAniFire TTS configuration is set up correctly.
+</Warning>

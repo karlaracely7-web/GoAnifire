@@ -1,0 +1,67 @@
+---
+title: "Managing Saved Movies and Projects in GoAniFire"
+sidebarTitle: "Saved Movies"
+description: "All movies and characters you create in GoAniFire are saved locally in the _SAVED folder as XML files. Learn how to view, load, and organize your projects."
+---
+
+GoAniFire keeps everything you create stored directly on your own machine — no cloud account, no external servers. Every movie you make and every character you build is written to the `_SAVED/` folder inside your GoAniFire directory the moment you save, so your work is always under your control.
+
+## How saving works
+
+When you save a movie in GoAniFire, two files are written to `_SAVED/` automatically:
+
+- **`movie-XXXXXXX.xml`** — the full movie data, including scenes, characters, dialogue, and timing, stored as a human-readable XML file.
+- **`thumb-XXXXXXX.png`** — a thumbnail image generated alongside the XML so you can visually identify the project from the movie browser.
+
+The seven-digit number in each filename (`XXXXXXX`) is a unique ID that keeps the movie file and its thumbnail paired together. As long as both files share the same ID, GoAniFire can find and display the project correctly.
+
+## Loading a saved movie
+
+<Steps>
+  <Step title="Open GoAniFire in your browser">
+    Start your GoAniFire server and navigate to `http://localhost` (or whichever port you have configured) in your browser.
+  </Step>
+  <Step title="Access the movie browser">
+    From the main screen, click the option to open an existing movie. GoAniFire reads the `_SAVED/` folder and displays all found projects.
+  </Step>
+  <Step title="Browse your saved movies">
+    Your saved movies appear as thumbnail previews. Scroll through the list to find the project you want to continue working on.
+  </Step>
+  <Step title="Click a movie to load it">
+    Click any thumbnail to load that movie into the editor. GoAniFire reads the corresponding XML file and restores your project exactly as you left it.
+  </Step>
+</Steps>
+
+## Finding your files
+
+All of your project data lives in the `_SAVED/` folder at the root of your GoAniFire installation. You can open this folder at any time using your operating system's file manager or terminal:
+
+```bash
+# Example: list all saved movie XML files
+ls _SAVED/movie-*.xml
+```
+
+Each movie is represented by a pair of files with matching IDs:
+
+```
+_SAVED/
+├── movie-0000001.xml
+├── thumb-0000001.png
+├── movie-0000002.xml
+├── thumb-0000002.png
+└── ...
+```
+
+You can open any `.xml` file in a text editor to inspect the raw movie data, copy files to another machine, or archive old projects.
+
+<Note>
+  The `_SAVED/` folder also stores your character XML files alongside your movies. Character files follow the same XML format and are loaded by the editor when you access your character library.
+</Note>
+
+<Warning>
+  Do not delete an XML file unless you intend to permanently remove that project. GoAniFire has no recycle bin or undo for file deletions — once a movie XML is gone, the project cannot be recovered unless you have a backup.
+</Warning>
+
+<Tip>
+  Back up your `_SAVED/` folder regularly by copying it to an external drive or cloud storage. Because all your movies and characters are plain files in one folder, a simple folder copy is all it takes to protect your entire library.
+</Tip>

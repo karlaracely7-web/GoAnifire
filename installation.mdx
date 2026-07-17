@@ -1,0 +1,94 @@
+---
+title: "Install GoAniFire on Your Computer"
+sidebarTitle: "Installation"
+description: "Step-by-step guide to installing GoAniFire on Windows, macOS, or Linux. Requires Node.js and a few terminal commands to get running."
+---
+
+Getting GoAniFire running on your computer takes just a few minutes. The only prerequisite is Node.js — once that's installed, two quick commands in your terminal are all it takes to launch the server and open the Legacy Video Maker in your browser.
+
+<Note>
+  You must install Node.js **before** running any `npm` commands. The `npm` tool is bundled with Node.js, so if you skip that step, the install and start commands will not work.
+</Note>
+
+## Installation steps
+
+<Steps>
+  <Step title="Install Node.js">
+    Go to [nodejs.org](https://nodejs.org) and download the **LTS (Long Term Support)** version recommended for most users. Run the installer and follow the on-screen prompts to completion. When it's done, Node.js and `npm` will both be available on your system.
+  </Step>
+
+  <Step title="Download GoAniFire">
+    Get a copy of the GoAniFire project onto your computer. You have two options:
+
+    - **Clone with Git** — if you have Git installed, open a terminal and run:
+      ```bash
+      git clone https://github.com/GoAniFire/GoAnimate-Wrapper.git
+      ```
+    - **Download the ZIP** — go to the project's GitHub page, click the green **Code** button, and select **Download ZIP**. Then extract the ZIP to a folder on your computer.
+  </Step>
+
+  <Step title="Open your terminal and navigate to the project folder">
+    Open a terminal (Command Prompt or PowerShell on Windows, Terminal on macOS/Linux) and change into the GoAniFire folder you just downloaded or cloned.
+
+    <Tabs>
+      <Tab title="Windows">
+        Replace `{PATH}` with the actual location where you extracted or cloned the project — for example, `C:\Users\YourName\Downloads`:
+
+        ```bash
+        cd "{PATH}\GoAnimate-Wrapper-master"
+        ```
+      </Tab>
+      <Tab title="macOS / Linux">
+        Replace `/path/to` with the actual location on your system — for example, `~/Downloads`:
+
+        ```bash
+        cd /path/to/GoAnimate-Wrapper-master
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Install dependencies">
+    With your terminal inside the project folder, run the following command to download all the packages GoAniFire needs:
+
+    ```bash
+    npm install
+    ```
+
+    This may take a minute or two. You'll see a list of packages being fetched. Wait until your terminal prompt returns before moving on.
+  </Step>
+
+  <Step title="Start the server">
+    Once the installation finishes, start GoAniFire with:
+
+    ```bash
+    npm start
+    ```
+
+    You'll see output in your terminal confirming the server is running. Keep this terminal window open — closing it stops the server.
+  </Step>
+
+  <Step title="Open GoAniFire in your browser">
+    Open any modern web browser and navigate to:
+
+    ```
+    http://localhost
+    ```
+
+    The Legacy Video Maker interface will load and you're ready to start creating.
+  </Step>
+</Steps>
+
+## Full command reference
+
+Here are all the terminal commands from the steps above in one place, for easy reference:
+
+```bash
+cd "{PATH}\GoAnimate-Wrapper-master"
+npm install
+npm start
+```
+
+<Tip>
+  If you navigate to `localhost` and the browser shows a blank page or a connection error, switch back to your terminal window. Look for any error messages — they'll tell you exactly what went wrong. Common causes include a port conflict (another app already using port 80) or a missing dependency. Re-running `npm install` often resolves dependency-related errors.
+</Tip>

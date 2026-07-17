@@ -1,0 +1,77 @@
+{
+  "projectType": "saas",
+  "projectName": "GoAniFire",
+  "projectDescription": "A self-hosted Node.js wrapper that revives GoAnimate's Legacy Video Maker, letting users create animated videos with characters, themes, and text-to-speech support.",
+  "theme": "almond",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Using the Video Maker",
+        "pages": [
+          "video-maker/overview",
+          "video-maker/creating-a-movie",
+          "video-maker/themes",
+          "video-maker/text-to-speech"
+        ]
+      },
+      {
+        "group": "Character Creator",
+        "pages": [
+          "characters/overview",
+          "characters/creating-characters",
+          "characters/premade-characters",
+          "characters/advanced-customization"
+        ]
+      },
+      {
+        "group": "Managing Projects",
+        "pages": [
+          "projects/saved-movies",
+          "projects/importing-exporting",
+          "projects/examples"
+        ]
+      },
+      {
+        "group": "Configuration",
+        "pages": [
+          "configuration/env-config",
+          "configuration/troubleshooting"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Legacy Video Maker revival — full access to GoAnimate's retired LVM",
+    "Character Creator with customizable body shapes, outfits, colors, and accessories",
+    "30+ animation themes including Business, Anime, Space, Whiteboard, and more",
+    "Premade character library for quick scene assembly",
+    "Text-to-speech (TTS) support for character dialogue",
+    "Local data persistence — saved movies and characters stored on disk",
+    "Self-hosted and portable — runs entirely on localhost via Node.js",
+    "Example movies included to get started quickly"
+  ],
+  "publicApiSurface": [
+    "npm start — launches the local web server",
+    "npm install — installs dependencies",
+    "localhost — web UI for the video maker",
+    "grab.sh — shell script to bulk-download saved movies from a remote wrapper",
+    "grab_char.sh — shell script to bulk-download saved characters",
+    "_SAVED/ — directory for persisted movie and character XML files",
+    "_EXAMPLES/ — directory of bundled example movie ZIP files",
+    "_THEMES/ — directory of XML theme definitions",
+    "_PREMADE/ — directory of premade character XML files",
+    "config.json — application configuration file",
+    "env.json — environment variables configuration"
+  ]
+}

@@ -1,0 +1,32 @@
+---
+title: "Character Creator in GoAniFire"
+sidebarTitle: "Overview"
+description: "The GoAniFire Character Creator lets you build and save custom animated characters with different body types, faces, outfits, accessories, and color schemes."
+---
+
+The GoAniFire Character Creator is your hub for designing the animated characters that appear in your videos. Whether you want a business professional, a cartoon ninja, a space explorer, or a stick figure, the Character Creator gives you full control over body shape, facial features, outfits, accessories, and color schemes — all without writing a single line of code. Once you finish designing a character, GoAniFire saves it as an XML file in the `_SAVED/` folder so you can reuse it across as many projects as you like.
+
+Every animation theme in GoAniFire comes with its own distinct character style. The business theme gives you polished office-ready looks, while the anime theme delivers expressive cartoon proportions, and the chibi theme produces the cute, compact style popular in fan art. Choosing a theme is the first step in any character build because it determines which body shapes, outfits, and accessories are available to you.
+
+<CardGroup cols={2}>
+  <Card title="Create Custom Characters" icon="user-pen" href="/characters/creating-characters">
+    Build a character from scratch — pick a theme and body type, sculpt the face, style the hair, dress the character, and dial in every color with hex values. Your finished character saves automatically to `_SAVED/` and is ready to drop into any scene.
+  </Card>
+  <Card title="Use Premade Characters" icon="users" href="/characters/premade-characters">
+    Skip the build process entirely and choose from GoAniFire's library of ready-made characters organized by theme — from Action and Anime to Star Trek and Whiteboard. Premade characters are a great shortcut when you need to populate a scene fast.
+  </Card>
+  <Card title="Advanced XML Editing" icon="code" href="/characters/advanced-customization">
+    Go beyond the Character Creator UI by editing a character's XML file directly. Swap outfit component IDs, adjust scale attributes, and fine-tune colors for body types like Heavy and Kid that require manual component changes.
+  </Card>
+  <Card title="Save & Reuse" icon="floppy-disk">
+    Every character you create is stored as an XML file inside the `_SAVED/` folder in your GoAniFire installation. Open that folder at any time to back up, copy, rename, or share your characters across different installations.
+  </Card>
+</CardGroup>
+
+## How characters are stored
+
+GoAniFire saves each character you create as an individual XML file in the `_SAVED/` folder at the root of your installation. The file name is a number that corresponds to the character's slot in the character list (for example, `1.xml`, `2.xml`). Because characters are plain XML files, you can back them up, move them between GoAniFire instances, or open them in any text editor for [advanced customization](/characters/advanced-customization).
+
+## Theme-based character styles
+
+Each animation theme ships with its own set of body shapes, clothing options, and facial components. A character built in the **business** theme will have a different wardrobe and proportions than one built in the **chibi** or **stick** theme. You select the theme at the very start of the character-creation process, and it stays locked for that character — so decide on the look you want before you begin customizing.

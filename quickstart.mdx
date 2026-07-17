@@ -1,47 +1,85 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with GoAniFire in Minutes"
+sidebarTitle: "Quick Start"
+description: "Launch GoAniFire, open the Legacy Video Maker in your browser, and create your first animated movie scene in just a few steps."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+In this guide you'll launch the GoAniFire server, explore the Legacy Video Maker interface in your browser, and create your very first animated movie scene — from picking a theme and adding a character all the way to saving your finished project to disk. The whole process takes just a few minutes, and by the end you'll have a working animation ready to build on.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Create your first movie
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Start the GoAniFire server">
+    Open your terminal, navigate to your GoAniFire project folder, and run:
 
     ```bash
-    npm install your-package
+    npm start
     ```
+
+    Leave the terminal window open while you work. The server must stay running for the Legacy Video Maker to function in your browser.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
 
-    ```bash
-    your-cli init
+  <Step title="Open GoAniFire in your browser">
+    Open any modern web browser and go to:
+
     ```
+    http://localhost
+    ```
+
+    The GoAniFire home screen will load, giving you access to the Video Maker, Character Creator, and your saved projects.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
 
-    ```bash
-    your-cli start
-    ```
+  <Step title="Create a new movie">
+    On the home screen, click **Create a new movie**. This opens the Legacy Video Maker and begins a fresh project for you to work with.
+  </Step>
+
+  <Step title="Pick a theme">
+    Choose a theme to set the visual style of your animation. Themes control the backgrounds, props, and character art style available in your movie. A few popular options include:
+
+    - **Business** — office settings, suited characters, boardroom scenes
+    - **Anime** — stylized characters and vibrant illustrated backdrops
+    - **Space** — cosmic environments with astronauts and sci-fi props
+
+    Click on any theme to select it and load its assets into the editor.
+  </Step>
+
+  <Step title="Add a character">
+    Every great animation needs a cast. You can add a character in two ways:
+
+    - **Use a premade character** — browse the built-in library of ready-to-use character templates and click one to place it in your scene.
+    - **Create a custom character** — open the Character Creator to design a character from scratch, then add them to your movie.
+
+    Position your character on the scene canvas by dragging them into place.
+  </Step>
+
+  <Step title="Add text and dialogue">
+    Select a character on the canvas, then add a speech bubble or text-to-speech line to give them a voice. Type your dialogue into the text field, choose a voice if prompted, and preview how it sounds in context. Repeat this step for each character or scene beat you want to include.
+  </Step>
+
+  <Step title="Save your movie">
+    When you're happy with your scene, use the **Save** option in the editor menu to save your project. GoAniFire writes your movie file directly to your computer.
+
+    <Note>
+      Saved movies are stored in the `_SAVED/` folder inside your GoAniFire project directory. You can back up, move, or share these files directly from your filesystem at any time.
+    </Note>
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Where to go next
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+Now that you've made your first movie, explore what else GoAniFire has to offer:
+
+<CardGroup cols={2}>
+  <Card title="Video Maker Overview" icon="film">
+    Learn all the tools available inside the Legacy Video Maker — scenes, actions, timing, and more.
+  </Card>
+  <Card title="Character Creator Overview" icon="person">
+    Dive deeper into building and customizing characters with the full range of style options available.
+  </Card>
+  <Card title="Animation Themes" icon="palette">
+    Browse the complete list of available themes and learn what assets each one includes.
+  </Card>
+  <Card title="Managing Saved Projects" icon="folder-open">
+    Learn how to organize, back up, and reload your movies and characters from the `_SAVED/` folder.
+  </Card>
+</CardGroup>

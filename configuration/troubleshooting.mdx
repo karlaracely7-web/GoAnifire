@@ -1,0 +1,115 @@
+---
+title: "Troubleshooting Common GoAniFire Issues"
+sidebarTitle: "Troubleshooting"
+description: "Solutions for common GoAniFire issues including connection errors, missing movies, broken features, and TTS problems. Check here before reporting a bug."
+---
+
+GoAniFire is a community-maintained revival project that brings back GoAnimate's Legacy Video Maker as a self-hosted Node.js application. Because it is built around a reverse-engineered API, some features behave differently than they did on the original platform, and a small number of features may not work at all. Work through the relevant section below before opening a bug report — most common problems have a straightforward fix.
+
+<Note>
+  GoAniFire is an open-source community project. Not all features designed to run on the original GoAnimate API work properly in this wrapper. If your issue is not listed here, check the GitHub repository for known issues and community discussion.
+</Note>
+
+## Common problems
+
+<AccordionGroup>
+
+  <Accordion title="Browser can't connect to localhost">
+    If your browser shows a connection error when you open `http://localhost`, work through these steps in order:
+
+    1. **Make sure the server is running.** Open your terminal, navigate to your GoAniFire folder, and confirm `npm start` is active. If the terminal is closed, the server is not running — start it again with `npm start`.
+    2. **Verify Node.js is installed.** Run the following command in your terminal. If you see a version number, Node.js is installed correctly:
+       ```bash
+       node --version
+       ```
+    3. **Use the correct address.** Go to `http://localhost` in your browser — not `localhost:3000` or any other port — unless you have changed the port setting in `config.json`.
+    4. **Check for a port conflict.** If port 80 is blocked or in use by another application, open `config.json` in your GoAniFire root folder and change the `port` value, then restart the server and visit the new address (for example, `http://localhost:8080`).
+  </Accordion>
+
+  <Accordion title="'npm start' gives an error">
+    If running `npm start` produces an error in the terminal, try the following fixes:
+
+    1. **Run `npm install` first.** If this is a fresh install or you have never run `npm install`, GoAniFire's dependencies are not yet present. Run this command once before starting the server:
+       ```bash
+       npm install
+       ```
+    2. **Confirm you are in the correct folder.** The `npm start` command must be run from inside your GoAniFire directory. Use the `cd` command to navigate there:
+       ```bash
+       cd "C:\Path\To\GoAnimate-Wrapper-master"
+       ```
+    3. **Check your Node.js version.** An outdated version of Node.js can cause startup errors. Run `node --version` and compare it against the version listed in the project's `package.json` or README.
+  </Accordion>
+
+  <Accordion title="Saved movies or characters don't appear">
+    If movies or characters you previously saved are not showing up in the video maker, check the following:
+
+    1. **Confirm the `_SAVED/` folder exists.** Look inside your GoAniFire root directory for the `_SAVED/` folder. If it is missing, create it manually — GoAniFire stores all project files there.
+    2. **Check for matching thumbnails.** Each saved movie XML file must have a corresponding PNG thumbnail with the same filename. If the PNG is missing, the project will not appear in the list. Add the matching thumbnail, or recreate the project so GoAniFire generates the thumbnail automatically.
+    3. **Restart the server.** If you added files to `_SAVED/` manually while the server was running, stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd> and run `npm start` again so GoAniFire picks up the new files.
+  </Accordion>
+
+  <Accordion title="Text-to-speech (TTS) isn't working">
+    TTS functionality in GoAniFire depends on the original GoAnimate TTS service integration. Because this is a community wrapper around a discontinued platform, TTS support is limited:
+
+    - Some TTS voices may not be available in your environment.
+    - The underlying TTS service may be unavailable or require credentials that are no longer publicly accessible.
+    - This is a **known limitation** of the wrapper — full TTS support cannot be guaranteed.
+
+    If TTS is important to your workflow, check the [GoAniFire GitHub repository](https://github.com/Superyoshi94/GoAniFire) for any community workarounds or patches that address TTS availability in your region.
+  </Accordion>
+
+  <Accordion title="Some video maker features are missing or broken">
+    Not all features from the original GoAnimate Legacy Video Maker are fully supported in GoAniFire. As the project README states:
+
+    > *"Not all features designed to run on the original API work properly."*
+
+    If a tool, animation, or action in the video maker does not behave as expected:
+
+    1. Check the [GoAniFire GitHub Issues page](https://github.com/Superyoshi94/GoAniFire/issues) to see if the feature is a reported known issue.
+    2. Look through open and closed issues for community workarounds.
+    3. If the issue is not already reported, open a new issue with a description of what you expected to happen and what actually happened.
+  </Accordion>
+
+  <Accordion title="A theme or character style isn't loading correctly">
+    If a theme or character style appears broken or fails to load in the video maker, verify the following:
+
+    1. **Check `_THEMES/` for the theme XML.** Open the `_THEMES/` folder in your GoAniFire root directory and confirm the XML file for that theme is present (for example, `business.xml` for the Business theme).
+    2. **Check `_PREMADE/` for matching character files.** Some themes rely on premade character files stored in the `_PREMADE/` folder. Confirm the corresponding file exists there.
+    3. **Restart the server.** After confirming or adding the required files, restart GoAniFire with `npm start` so it reloads the theme and character data.
+  </Accordion>
+
+  <Accordion title="Port 80 is already in use">
+    If your terminal shows an `EADDRINUSE` error or the server refuses to start, another application is occupying port 80. Common culprits include:
+
+    - **Windows:** Internet Information Services (IIS), Skype (older versions)
+    - **macOS / Linux:** Apache HTTP Server, Nginx, or another web server
+
+    You have two options:
+
+    **Option 1 — Stop the conflicting service.** Identify and stop the application using port 80, then run `npm start` again.
+
+    **Option 2 — Change GoAniFire's port.** Open `config.json` in your GoAniFire root folder and update the `port` value to an unused port:
+
+    ```json
+    {
+      "port": 8080
+    }
+    ```
+
+    Save the file, run `npm start`, and open `http://localhost:8080` in your browser.
+  </Accordion>
+
+</AccordionGroup>
+
+## Getting help
+
+If none of the solutions above resolve your issue, visit the GoAniFire GitHub repository to get help from the community:
+
+**[https://github.com/Superyoshi94/GoAniFire](https://github.com/Superyoshi94/GoAniFire)**
+
+Before opening a new issue, search the existing issues to see if someone has already reported the same problem. When you do open an issue, include:
+
+- Your operating system and version
+- Your Node.js version (`node --version`)
+- The full error message from your terminal
+- A description of the steps that led to the problem
