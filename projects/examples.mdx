@@ -1,33 +1,33 @@
 ---
-title: "Example Movies Included with GoAniFire"
+title: "Browse and Load Bundled Example Movies in GoAniFire"
 sidebarTitle: "Examples"
-description: "GoAniFire ships with bundled example movie files in the _EXAMPLES folder. Load them to see how animated movies are structured and get inspired."
+description: "GoAniFire ships with six bundled example movies in _EXAMPLES/. Load them to study how animated scenes are structured and use them as project templates."
 ---
 
 GoAniFire ships with a set of ready-made example movies you can open and explore right away. These examples are one of the fastest ways to understand how movies are put together — from the way scenes are sequenced to how characters and dialogue are placed — and they give you a real, working starting point to build from.
 
 ## What's included
 
-The `_EXAMPLES/` folder at the root of your GoAniFire directory contains a collection of pre-made movie files, each packaged as a ZIP archive:
+The `_EXAMPLES/` folder at the root of your GoAniFire directory contains six pre-made movie files, each packaged as a ZIP archive:
 
 <CardGroup cols={2}>
   <Card title="127.zip" icon="film">
-    A bundled example movie ready to load and explore.
+    A short example movie demonstrating basic scene and character layout.
   </Card>
   <Card title="69-nice.zip" icon="film">
-    A bundled example movie ready to load and explore.
+    An example movie showcasing dialogue placement and character interaction.
   </Card>
   <Card title="A3oBs9upHF7N3Sd-1576464763.zip" icon="film">
-    A bundled example movie ready to load and explore.
+    A community-style example movie useful for studying multi-scene structure.
   </Card>
   <Card title="QGluiQJu0ehVNWS-1576654799.zip" icon="film">
-    A bundled example movie ready to load and explore.
+    An example movie demonstrating timing and animation across multiple scenes.
   </Card>
   <Card title="gRScZqOnQftYp0y-1576475817.zip" icon="film">
-    A bundled example movie ready to load and explore.
+    An example movie that illustrates character positioning and scene transitions.
   </Card>
   <Card title="udk9cgd69EkeeWv-1576476531.zip" icon="film">
-    A bundled example movie ready to load and explore.
+    An example movie covering audio, dialogue, and scene flow in a single project.
   </Card>
 </CardGroup>
 
@@ -36,21 +36,18 @@ Each ZIP contains the XML movie data and its associated thumbnail PNG, mirroring
 ## Loading an example movie
 
 <Steps>
-  <Step title="Navigate to the _EXAMPLES/ folder">
+  <Step title="Locate the _EXAMPLES/ folder">
     Open your GoAniFire installation directory and find the `_EXAMPLES/` folder. You can do this through your operating system's file manager or from the terminal.
   </Step>
-  <Step title="Copy the ZIP file into _SAVED/">
-    Choose the example you want to try and copy its ZIP file into the `_SAVED/` folder. Do not move the original — keeping a copy in `_EXAMPLES/` means you can always start fresh.
-  </Step>
-  <Step title="Unzip the file into _SAVED/">
-    Extract the ZIP directly inside `_SAVED/` so that the XML and PNG files end up at the top level of the folder, not inside a subfolder.
+  <Step title="Extract the ZIP into _SAVED/">
+    Choose the example you want to try and unzip it directly into your `_SAVED/` folder so the XML and PNG files land at the top level — not inside a subfolder.
 
     ```bash
-    # Example using unzip from the terminal
-    unzip _SAVED/127.zip -d _SAVED/
+    # Extract an example movie into _SAVED/
+    unzip _EXAMPLES/127.zip -d _SAVED/
     ```
 
-    After extracting, you should see a matching `movie-XXXXXXX.xml` and `thumb-XXXXXXX.png` pair in `_SAVED/`.
+    After extracting, you should see a matching `movie-XXXXXXX.xml` and `thumb-XXXXXXX.png` pair appear in `_SAVED/`.
   </Step>
   <Step title="Open GoAniFire in your browser">
     Navigate to `http://localhost` (or your configured port) and go to the movie browser.
@@ -63,16 +60,20 @@ Each ZIP contains the XML movie data and its associated thumbnail PNG, mirroring
   </Step>
 </Steps>
 
+<Tip>
+  Keep the original ZIP files in `_EXAMPLES/` untouched. If you want to experiment with an example, extract it fresh each time — that way you always have the unmodified version to return to.
+</Tip>
+
 ## Learning from examples
 
 Every example movie is stored as a plain XML file once extracted from its ZIP. Open any `movie-XXXXXXX.xml` file from `_SAVED/` in a text editor to read the raw structure of the movie:
 
 ```bash
-# View the XML of an extracted example
-cat _SAVED/movie-0000127.xml
+# List extracted example XML files in _SAVED/
+ls _SAVED/movie-*.xml
 ```
 
-Inside the XML you can see how scenes are defined, how characters are positioned, how dialogue and audio are attached to frames, and how the overall movie timeline is laid out. Comparing different example files side by side is a practical way to understand what each XML element controls without needing to read through the full codebase.
+Inside the XML you can see how scenes are defined, how characters are positioned, how dialogue and audio are attached to frames, and how the overall movie timeline is laid out. Comparing different example files side by side is a practical way to understand what each XML element controls.
 
 <Tip>
   Use an example movie as a template for your own projects. Copy the XML file, rename it with a new ID, and load it in the editor — then swap out characters, change the dialogue, and rearrange scenes to make it your own. Starting from a working movie is much faster than building from a blank project.

@@ -1,7 +1,7 @@
 ---
-title: "Managing Saved Movies and Projects in GoAniFire"
+title: "Managing Your Saved Movies and Projects in GoAniFire"
 sidebarTitle: "Saved Movies"
-description: "All movies and characters you create in GoAniFire are saved locally in the _SAVED folder as XML files. Learn how to view, load, and organize your projects."
+description: "All movies and characters you create in GoAniFire are saved locally in _SAVED/ as XML files. Learn how to view, load, and organize your projects."
 ---
 
 GoAniFire keeps everything you create stored directly on your own machine — no cloud account, no external servers. Every movie you make and every character you build is written to the `_SAVED/` folder inside your GoAniFire directory the moment you save, so your work is always under your control.
@@ -37,13 +37,13 @@ The seven-digit number in each filename (`XXXXXXX`) is a unique ID that keeps th
 All of your project data lives in the `_SAVED/` folder at the root of your GoAniFire installation. You can open this folder at any time using your operating system's file manager or terminal:
 
 ```bash
-# Example: list all saved movie XML files
+# List all saved movie XML files
 ls _SAVED/movie-*.xml
 ```
 
 Each movie is represented by a pair of files with matching IDs:
 
-```
+```text
 _SAVED/
 ├── movie-0000001.xml
 ├── thumb-0000001.png

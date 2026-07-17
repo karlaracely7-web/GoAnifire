@@ -1,7 +1,7 @@
 ---
-title: "GoAniFire: Animated Video Creation with GoAnimate LVM"
+title: "GoAniFire: Reviving GoAnimate's Legacy Video Maker"
 sidebarTitle: "Introduction"
-description: "GoAniFire is a self-hosted Node.js wrapper that brings back GoAnimate's Legacy Video Maker. Create animated videos locally with themes, characters, and TTS."
+description: "GoAniFire is a self-hosted Node.js wrapper that revives GoAnimate's Legacy Video Maker. Run it locally, create animations, and keep all your files on disk."
 ---
 
 GoAniFire brings back GoAnimate's Legacy Video Maker — the beloved animation tool that was retired on December 19, 2019 — and runs it entirely on your own computer. Because GoAniFire is self-hosted, everything happens locally on your machine through a simple `localhost` address in your browser. All you need is Node.js installed, and you're ready to start making animated videos again without relying on any external service.
@@ -26,12 +26,27 @@ With GoAniFire up and running, you can produce animated videos from start to fin
     Design and customize animated characters using premade templates or build one from the ground up with your own style choices.
   </Card>
   <Card title="Animation Themes" icon="palette">
-    Pick from a wide range of theme packs — including business, anime, space, and more — each with its own backdrops, props, and character styles.
+    Pick from a wide range of theme packs — including business, anime, space, and more — each with its own backdrops, props, and character styles. Theme asset files live in the `_THEMES/` folder.
   </Card>
   <Card title="Saved Projects" icon="folder">
     Your movies and characters are saved directly to your computer in the `_SAVED/` folder, so your work is always available and never locked to a cloud service.
   </Card>
 </CardGroup>
+
+## Key files and folders
+
+GoAniFire uses a set of well-known files and folders that you'll encounter as you work with the project:
+
+| Path | Purpose |
+|---|---|
+| `_SAVED/` | Stores all the movies and characters you save from the editor. |
+| `_EXAMPLES/` | Contains example projects you can open and learn from. |
+| `_THEMES/` | Holds the animation theme asset packs available in the Video Maker. |
+| `_PREMADE/` | Stores premade character templates you can drop into any movie. |
+| `config.json` | Main configuration file for tuning GoAniFire's behavior. |
+| `env.json` | Environment-specific settings such as port and host overrides. |
+| `grab.sh` | Shell script for fetching additional asset packs from the web. |
+| `grab_char.sh` | Shell script for fetching additional character assets from the web. |
 
 ## Limitations
 

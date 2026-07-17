@@ -1,5 +1,5 @@
 ---
-title: "Install GoAniFire on Your Computer"
+title: "How to Install GoAniFire on Windows, macOS, or Linux"
 sidebarTitle: "Installation"
 description: "Step-by-step guide to installing GoAniFire on Windows, macOS, or Linux. Requires Node.js and a few terminal commands to get running."
 ---
@@ -71,7 +71,7 @@ Getting GoAniFire running on your computer takes just a few minutes. The only pr
   <Step title="Open GoAniFire in your browser">
     Open any modern web browser and navigate to:
 
-    ```
+    ```text
     http://localhost
     ```
 
@@ -88,6 +88,26 @@ cd "{PATH}\GoAnimate-Wrapper-master"
 npm install
 npm start
 ```
+
+## Configuration files
+
+After installation you'll find two configuration files in the project root that let you customize GoAniFire's behavior:
+
+| File | Purpose |
+|---|---|
+| `config.json` | Main settings for the GoAniFire server — adjust themes, paths, and feature flags here. |
+| `env.json` | Environment overrides such as the port number or host binding. Edit this if `localhost` on the default port conflicts with another application. |
+
+## Fetching additional assets
+
+GoAniFire includes two helper shell scripts for downloading extra asset packs after your initial install:
+
+```bash
+./grab.sh        # Downloads additional animation and theme asset packs
+./grab_char.sh   # Downloads additional character asset packs
+```
+
+Run either script from inside your project folder whenever you want to expand the library of themes and characters available in the editor.
 
 <Tip>
   If you navigate to `localhost` and the browser shows a blank page or a connection error, switch back to your terminal window. Look for any error messages — they'll tell you exactly what went wrong. Common causes include a port conflict (another app already using port 80) or a missing dependency. Re-running `npm install` often resolves dependency-related errors.

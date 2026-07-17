@@ -1,7 +1,7 @@
 ---
-title: "Get Started with GoAniFire in Minutes"
+title: "GoAniFire Quickstart: Make Your First Animated Movie"
 sidebarTitle: "Quick Start"
-description: "Launch GoAniFire, open the Legacy Video Maker in your browser, and create your first animated movie scene in just a few steps."
+description: "Launch GoAniFire, open the Legacy Video Maker in your browser, and create your first animated movie scene — from picking a theme to saving your project."
 ---
 
 In this guide you'll launch the GoAniFire server, explore the Legacy Video Maker interface in your browser, and create your very first animated movie scene — from picking a theme and adding a character all the way to saving your finished project to disk. The whole process takes just a few minutes, and by the end you'll have a working animation ready to build on.
@@ -22,7 +22,7 @@ In this guide you'll launch the GoAniFire server, explore the Legacy Video Maker
   <Step title="Open GoAniFire in your browser">
     Open any modern web browser and go to:
 
-    ```
+    ```text
     http://localhost
     ```
 
@@ -34,20 +34,20 @@ In this guide you'll launch the GoAniFire server, explore the Legacy Video Maker
   </Step>
 
   <Step title="Pick a theme">
-    Choose a theme to set the visual style of your animation. Themes control the backgrounds, props, and character art style available in your movie. A few popular options include:
+    Choose a theme to set the visual style of your animation. Themes control the backgrounds, props, and character art style available in your movie. Theme asset files are stored in the `_THEMES/` folder inside your project directory. A few popular options include:
 
     - **Business** — office settings, suited characters, boardroom scenes
     - **Anime** — stylized characters and vibrant illustrated backdrops
     - **Space** — cosmic environments with astronauts and sci-fi props
 
-    Click on any theme to select it and load its assets into the editor.
+    Click on any theme to select it and load its assets into the editor. If you don't see the themes you want, run `grab.sh` to download additional theme packs.
   </Step>
 
   <Step title="Add a character">
     Every great animation needs a cast. You can add a character in two ways:
 
-    - **Use a premade character** — browse the built-in library of ready-to-use character templates and click one to place it in your scene.
-    - **Create a custom character** — open the Character Creator to design a character from scratch, then add them to your movie.
+    - **Use a premade character** — browse the built-in library of ready-to-use character templates from the `_PREMADE/` folder and click one to place it in your scene.
+    - **Create a custom character** — open the Character Creator to design a character from scratch, then add them to your movie. Run `grab_char.sh` to download extra character asset packs.
 
     Position your character on the scene canvas by dragging them into place.
   </Step>
@@ -65,6 +65,10 @@ In this guide you'll launch the GoAniFire server, explore the Legacy Video Maker
   </Step>
 </Steps>
 
+## Explore example projects
+
+The `_EXAMPLES/` folder in your project directory contains ready-made example movies you can open in the editor. Loading an example is a great way to see how scenes are constructed and get inspiration for your own projects.
+
 ## Where to go next
 
 Now that you've made your first movie, explore what else GoAniFire has to offer:
@@ -77,7 +81,7 @@ Now that you've made your first movie, explore what else GoAniFire has to offer:
     Dive deeper into building and customizing characters with the full range of style options available.
   </Card>
   <Card title="Animation Themes" icon="palette">
-    Browse the complete list of available themes and learn what assets each one includes.
+    Browse the complete list of available themes and learn what assets each one includes. Use `grab.sh` to add more.
   </Card>
   <Card title="Managing Saved Projects" icon="folder-open">
     Learn how to organize, back up, and reload your movies and characters from the `_SAVED/` folder.

@@ -8,9 +8,7 @@ Text-to-speech (TTS) brings your characters to life by giving them an actual voi
 
 ## How TTS works in GoAniFire
 
-GoAniFire's TTS system integrates with the original GoAnimate text-to-speech engine. When you add dialogue to a character, you provide the text you want spoken and select a voice from the available options. GoAniFire sends that text to the TTS engine, which generates an audio clip. That clip is then attached to the character's speech action on the timeline and plays at the right moment during movie playback.
-
-The `tts/` folder inside your GoAniFire installation contains the server-side components that handle TTS requests — routing your dialogue text, retrieving the generated audio, and making it available to the Video Maker editor.
+GoAniFire's TTS system integrates with the original GoAnimate text-to-speech engine. When you add dialogue to a character, you provide the text you want spoken and select a voice from the available options. GoAniFire generates an audio clip from that text and attaches it to the character's speech action on the timeline, so it plays at the right moment during movie playback.
 
 ## Adding dialogue to a character
 
@@ -36,9 +34,9 @@ The `tts/` folder inside your GoAniFire installation contains the server-side co
 </Steps>
 
 <Note>
-  TTS availability depends on GoAniFire's integration with the original GoAnimate TTS engine. The `tts/` folder in your installation manages this connection. If the TTS engine is not reachable or has not been configured correctly, dialogue generation will not work — but the rest of the Video Maker will continue to function normally.
+  TTS availability depends on GoAniFire's integration with the original GoAnimate TTS engine. If dialogue generation is not working, confirm that your GoAniFire installation is set up correctly. The rest of the Video Maker will continue to function normally even if TTS is unavailable.
 </Note>
 
 <Warning>
-  Some TTS features — including certain voice options or languages available in the original GoAnimate platform — may not work fully in all self-hosted environments. If a voice fails to generate audio or produces unexpected output, try a different voice or check that your GoAniFire TTS configuration is set up correctly.
+  Some TTS features — including certain voice options or languages available in the original GoAnimate platform — may not work fully in all self-hosted environments. If a voice fails to generate audio or produces unexpected output, try a different voice or verify that your GoAniFire TTS configuration is correct.
 </Warning>

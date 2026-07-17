@@ -1,5 +1,5 @@
 ---
-title: "Advanced Character Customization via XML Editing"
+title: "GoAniFire: Advanced Character Customization via XML"
 sidebarTitle: "Advanced Customization"
 description: "Manually edit a saved character's XML file to change body types, outfit component IDs, and colors beyond what the Character Creator UI allows."
 ---
@@ -64,13 +64,11 @@ When you build a character with the **Heavy** or **Kid** body type in the Charac
 
 ## Understanding the XML structure
 
-Every saved character is a single XML file that fully describes the character's appearance. Here is a complete annotated example:
+Every saved character is a single XML file that fully describes the character's appearance. Here is a complete example:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <cc_char headdy="0" headdx="0" hyscale="1.4" hxscale="1.4" yscale="0.7" xscale="0.7">
-
-  <!-- Color slots — hex values in 0xRRGGBB format -->
   <color r="ccSkinColor">0xE2C294</color>
   <color r="ccEyeLib">0xBD8764</color>
   <color r="ccMouthLip">0xA63636</color>
@@ -79,18 +77,12 @@ Every saved character is a single XML file that fully describes the character's 
   <color r="ccEyebrow">0x000000</color>
   <color r="ccLowerMainA">0x080c52</color>
   <color r="ccUpperMain">0x46946f</color>
-
-  <!-- Facial and body components -->
-  <component yscale="1" xscale="1" rotation="0" offset="0" y="0" x="0"
-    theme_id="business" component_id="heavy" type="bodyshape"/>
-
-  <!-- Outfit library components -->
+  <component yscale="1" xscale="1" rotation="0" offset="0" y="0" x="0" theme_id="business" component_id="heavy" type="bodyshape"/>
   <library theme_id="business" component_id="3001" type="GoHands"/>
   <library theme_id="business" component_id="1001" type="GoBehindBody"/>
   <library theme_id="business" component_id="3019" type="GoUpper"/>
   <library theme_id="business" component_id="3046" type="GoLower"/>
   <library theme_id="business" component_id="3002" type="GoFeet"/>
-
 </cc_char>
 ```
 
